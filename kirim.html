@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kirim Undangan · Sweet Seventeen</title>
+<style>
+:root{--gold:#c9a45c;--gl:#ecd49a;--ink:#12060a;--ivory:#f3e9d6;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:linear-gradient(#2a0610,#12060a 60%);color:var(--ivory);font:17px/1.4 Georgia,serif;min-height:100vh;padding:16px 14px calc(30px + env(safe-area-inset-bottom,0px))}
+main{max-width:560px;margin:0 auto}
+h1{font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--gl);text-align:center;margin:6px 0 2px}
+.sub{text-align:center;font-size:14px;opacity:.75;margin:0 0 14px}
+.box{border:1px solid var(--gold);background:rgba(0,0,0,.35);padding:12px;margin:12px 0}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.cnt div{border:1px solid rgba(201,164,92,.5);padding:8px 2px}.cnt b{display:block;font-size:24px;color:var(--gl)}.cnt span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.bar{height:8px;background:#2a1217;border:1px solid var(--gold);margin-top:10px}.bar i{display:block;height:100%;background:var(--gold);width:0}
+.btn{display:block;width:100%;margin-top:10px;padding:13px;font:600 15px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:linear-gradient(#ecd49a,#b98f45);border:0;text-align:center;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--gl);border:1px solid var(--gold)}.btn.off{opacity:.45;pointer-events:none}
+.row{display:flex;gap:8px}.row>*{flex:1}
+label{display:block;margin:8px 0 3px;color:var(--gl);font-size:15px}
+input,textarea,select{box-sizing:border-box;max-width:100%;width:100%;font:inherit;font-size:16px;padding:9px;border:1px solid var(--gold);background:rgba(0,0,0,.5);color:var(--ivory);border-radius:0}
+textarea{min-height:80px}
+details>summary{cursor:pointer;color:var(--gl);letter-spacing:.08em}
+.tabs{display:flex;gap:6px;margin:12px 0 4px}.tabs button{flex:1;padding:8px;background:transparent;color:var(--gold);border:1px solid rgba(201,164,92,.5);font:inherit;font-size:14px}.tabs button.on{background:var(--gold);color:var(--ink)}
+.g{border:1px solid rgba(201,164,92,.5);padding:10px;margin:8px 0;background:rgba(0,0,0,.3)}
+.g.s{border-color:#5f8f5a}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.nm{font-size:18px;color:var(--gl)}.no{font-size:14px;opacity:.7}
+.st{font-size:12px;padding:2px 8px;border:1px solid var(--gold);white-space:nowrap}.g.s .st{background:#2c4a2a;border-color:#5f8f5a}
+.act{display:flex;gap:6px;margin-top:8px}.act>*{flex:1;margin:0;padding:10px 4px;font-size:13px}.act select{padding:8px 2px;font-size:14px}
+.note{font-size:13px;opacity:.75;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Kirim Undangan</h1>
+<p class="sub">Sweet Seventeen · hanya untuk Anda (pemilik)</p>
+
+<div class="box">
+<div class="cnt"><div><b id="cT">0</b><span>Tamu</span></div><div><b id="cS">0</b><span>Terkirim</span></div><div><b id="cB">0</b><span>Belum</span></div><div><b id="cH">0</b><span>Hadir</span></div></div>
+<div class="bar"><i id="bar"></i></div>
+<a class="btn off" id="next" target="_blank" rel="noopener" href="#">Kirim ke tamu berikutnya ▶</a>
+<div class="note" id="nextTxt"></div>
+</div>
+
+<div class="box"><details open><summary>1. Tambah tamu</summary>
+<label for="imp">Tempel dari Sheet atau CSV: satu tamu per baris, <i>Nama</i> lalu <i>Nomor</i></label>
+<textarea id="imp" placeholder="Budi Santoso, 081234567890&#10;Ani Wijaya&#9;+62 857-1234-5678"></textarea>
+<div class="row"><button class="btn" id="add">Tambahkan</button><label class="btn alt" style="margin:10px 0 0;display:block">Buka file CSV<input type="file" id="file" accept=".csv,.txt,.tsv" hidden></label></div>
+</details></div>
+
+<div class="box"><details><summary>2. Isi pesan &amp; tautan</summary>
+<label for="base">Alamat undangan</label><input id="base">
+<label for="anak">Nama yang berulang tahun</label><input id="anak">
+<label for="waktu">Waktu</label><input id="waktu"><label for="tempat">Tempat</label><input id="tempat">
+<label for="kode">Kode negara (tanpa +)</label><input id="kode" inputmode="numeric">
+<label for="tpl">Template pesan ({nama} {tautan} {anak} {waktu} {tempat})</label><textarea id="tpl" style="min-height:190px"></textarea>
+</details></div>
+
+<div class="tabs"><button data-f="all" class="on">Semua</button><button data-f="b">Belum</button><button data-f="s">Terkirim</button></div>
+<div id="list"></div>
+
+<div class="box">
+<button class="btn alt" id="copyTsv">Salin daftar &amp; status (untuk ditempel ke Sheet)</button>
+<button class="btn alt" id="csv">Unduh CSV</button>
+<button class="btn alt" id="clear">Hapus semua tamu</button>
+<p class="note">Data tersimpan hanya di browser ini (tidak diunggah ke mana pun). Status <b>Terkirim</b> berarti tombol kirim sudah Anda tekan. WhatsApp tidak memberi laporan terkirim atau terbaca, jadi tandai juga <b>Hadir</b> secara manual setelah tamu membalas.</p>
+</div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K="kirim.v1",S;
+var D={base:location.href.replace(/kirim\.html.*$/,"").replace(/#.*$/,""),anak:"Imelda Evelyn Suhendro",waktu:"Sabtu, 16 Januari 2027, pukul 19.00 WIB",tempat:"Hi-5 Lounge Kota Malang",kode:"62",
+ tpl:"Kepada Yth. {nama},\n\nDengan sukacita kami mengundang Bapak/Ibu/Saudara/i ke perayaan Sweet Seventeen {anak}.\n\nWaktu: {waktu}\nTempat: {tempat}\n\nBuka undangan digital di tautan berikut:\n{tautan}\n\nMerupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa. Terima kasih."};
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{};S.cfg=Object.assign({},D,S.cfg||{});S.g=S.g||[];S.f=S.f||"all";
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function norm(n){var d=String(n||"").replace(/\D/g,""),k=S.cfg.kode;if(!d)return"";if(d[0]==="0")return k+d.slice(1);return d.indexOf(k)===0?d:k+d}
+function link(g){var b=S.cfg.base.replace(/\/?$/,"/");return b+"#"+g.n.trim().replace(/\s+/g,"-").replace(/[^A-Za-z0-9\u00C0-\u024F-]/g,"")}
+function msg(g){var c=S.cfg;return c.tpl.replace(/\{nama\}/g,g.n.trim()).replace(/\{tautan\}/g,link(g)).replace(/\{anak\}/g,c.anak).replace(/\{waktu\}/g,c.waktu).replace(/\{tempat\}/g,c.tempat)}
+function wa(g){return "https://api.whatsapp.com/send?phone="+norm(g.p)+"&text="+encodeURIComponent(msg(g))}
+function when(t){var d=new Date(t);return d.toLocaleDateString("id-ID",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":")}
+function mark(g,st){g.s=st;g.t=st==="Belum dikirim"?0:Date.now();save();draw()}
+function parse(txt){var n=0;txt.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;var p=l.split(/\t|;|,(?=[^,]*\d[^,]*$)/);if(p.length<2)p=l.split(/,/);
+  var nm=(p[0]||"").replace(/^"|"$/g,"").trim(),no=(p[1]||"").replace(/^"|"$/g,"").trim();
+  if(!nm||!/\d/.test(no)||/^nama/i.test(nm))return;
+  if(S.g.some(function(g){return g.n===nm&&norm(g.p)===norm(no)}))return;
+  S.g.push({n:nm,p:no,s:"Belum dikirim",t:0});n++});save();draw();return n}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function draw(){
+ var T=S.g.length,Sd=S.g.filter(function(g){return g.s!=="Belum dikirim"}).length,H=S.g.filter(function(g){return g.s==="Hadir"}).length;
+ $("cT").textContent=T;$("cS").textContent=Sd;$("cB").textContent=T-Sd;$("cH").textContent=H;$("bar").style.width=(T?Sd/T*100:0)+"%";
+ var nx=S.g.filter(function(g){return g.s==="Belum dikirim"&&norm(g.p)})[0],nb=$("next");
+ if(nx){nb.classList.remove("off");nb.href=wa(nx);nb.dataset.i=S.g.indexOf(nx);$("nextTxt").textContent="Berikutnya: "+nx.n}else{nb.classList.add("off");nb.removeAttribute("href");$("nextTxt").textContent=T?"Semua tamu sudah ditandai terkirim 🎉":"Tambahkan tamu dulu."}
+ document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.f===S.f)});
+ var L=$("list");L.textContent="";
+ S.g.forEach(function(g,i){var sent=g.s!=="Belum dikirim";if(S.f==="b"&&sent||S.f==="s"&&!sent)return;
+  var d=el("div","g"+(sent?" s":"")),top=el("div","top"),l=el("div");l.append(el("div","nm",g.n),el("div","no","+"+norm(g.p)));
+  top.append(l,el("span","st",g.s+(g.t?" · "+when(g.t):"")));d.appendChild(top);
+  var a=el("div","act"),k=el("a","btn",sent?"Kirim ulang":"Kirim WhatsApp");k.target="_blank";k.rel="noopener";k.href=wa(g);
+  k.onclick=function(){k.href=wa(g);setTimeout(function(){mark(g,g.s==="Belum dikirim"?"Terkirim":g.s)},50)};
+  var sel=el("select");["Belum dikirim","Terkirim","Hadir","Tidak hadir"].forEach(function(o){var op=el("option","",o);if(o===g.s)op.selected=true;sel.appendChild(op)});
+  sel.onchange=function(){mark(g,sel.value)};
+  var x=el("button","btn alt","✕");x.style.flex="0 0 44px";x.onclick=function(){if(confirm("Hapus "+g.n+"?")){S.g.splice(i,1);save();draw()}};
+  a.append(k,sel,x);d.appendChild(a);L.appendChild(d)});
+ if(!L.children.length)L.appendChild(el("p","note",T?"Tidak ada tamu di tab ini.":"Belum ada tamu. Tempel daftar di atas."))}
+$("next").onclick=function(){var g=S.g[+this.dataset.i];if(g)setTimeout(function(){mark(g,"Terkirim")},50)};
+$("add").onclick=function(){var n=parse($("imp").value);$("imp").value="";alert(n+" tamu ditambahkan.")};
+$("file").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){alert(parse(r.result)+" tamu ditambahkan.")};r.readAsText(f)};
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){S.f=b.dataset.f;save();draw()}});
+["base","anak","waktu","tempat","kode","tpl"].forEach(function(k){$(k).value=S.cfg[k];$(k).oninput=function(){S.cfg[k]=this.value;save();draw()}});
+function rows(){return S.g.map(function(g){return [g.n,"+"+norm(g.p),g.s,g.t?new Date(g.t).toLocaleString("id-ID"):"",link(g)]})}
+$("copyTsv").onclick=function(){var t=["Nama\tNomor\tStatus\tWaktu\tTautan"].concat(rows().map(function(r){return r.join("\t")})).join("\n"),b=this;try{navigator.clipboard.writeText(t).then(function(){b.textContent="Tersalin ✓ — tempel di Sheet"})}catch(e){}};
+$("csv").onclick=function(){var t=[["Nama","Nomor","Status","Waktu","Tautan"]].concat(rows()).map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ var a=el("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download="status-undangan.csv";a.click()};
+$("clear").onclick=function(){if(S.g.length&&confirm("Hapus SEMUA tamu dan statusnya dari browser ini?")){S.g=[];save();draw()}};
+draw();
+})();
+</script>
+</body>
+</html>
